@@ -1,0 +1,247 @@
+#include <iostream>
+
+using namespace std;
+
+class Vector
+{
+private:
+    int* data;
+    int size;
+    int capacity;
+
+    void resize()
+    {
+        capacity = capacity * 2;
+
+        int* newData = new int[capacity];
+
+        for (int i = 0; i < size; i++)
+        {
+            newData[i] = data[i];
+        }
+
+        delete[] data;
+
+        data = newData;
+    }
+
+public:
+    Vector()
+    {
+        capacity = 2;
+        size = 0;
+        data = new int[capacity];
+    }
+
+    ~Vector()
+    {
+        delete[] data;
+    }
+
+    void pushBack(int value)
+    {
+        if (size >= capacity)
+        {
+            resize();
+        }
+
+        data[size] = value;
+        size++;
+    }
+
+    void insert(int index, int value)
+    {
+        if (index < 0 || index > size)
+        {
+            cout << "Pomylka indeksu.\n";
+            return;
+        }
+
+        if (size >= capacity)
+        {
+            resize();
+        }
+
+        for (int i = size; i > index; i--)
+        {
+            data[i] = data[i - 1];
+        }
+
+        data[index] = value;
+        size++;
+    }
+
+    void remove(int index)
+    {
+        if (index < 0 || index >= size)
+        {
+            cout << "Pomylka indeksu.\n";
+            return;
+        }
+
+        for (int i = index; i < size - 1; i++)
+        {
+            data[i] = data[i + 1];
+        }
+
+        size--;
+    }
+
+    int get(int index)
+    {
+        if (index < 0 || index >= size)
+        {
+            cout << "Pomylka indeksu.\n";
+            return -1;
+        }
+
+        return data[index];
+    }
+
+    int getSize()
+    {
+        return size;
+    }
+
+    int getCapacity()
+    {
+        return capacity;
+    }
+
+    void print()
+    {
+        if (size == 0)
+        {
+            cout << "Vektor porozhnii.\n";
+            return;
+        }
+
+        cout << "Elementy vektora: ";
+
+        for (int i = 0; i < size; i++)
+        {
+            cout << data[i] << " ";
+        }
+
+        cout << endl;
+    }
+};
+
+int main()
+{
+    Vector vec;
+
+    int choice;
+
+    do
+    {
+        cout << "\n===== MENU =====\n";
+        cout << "1. Dodaty element v kinets\n";
+        cout << "2. Dodaty element za indeksom\n";
+        cout << "3. Vydalyty element za indeksom\n";
+        cout << "4. Otrymaty element za indeksom\n";
+        cout << "5. Kilkist elementiv\n";
+        cout << "6. Rozmir bufera\n";
+        cout << "7. Vyvesty vektor\n";
+        cout << "0. Vykhid\n";
+        cout << "Vash vybir: ";
+
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+            {
+                int value;
+
+                cout << "Vvedit element: ";
+                cin >> value;
+
+                vec.pushBack(value);
+
+                break;
+            }
+
+            case 2:
+            {
+                int index;
+                int value;
+
+                cout << "Vvedit indeks: ";
+                cin >> index;
+
+                cout << "Vvedit element: ";
+                cin >> value;
+
+                vec.insert(index, value);
+
+                break;
+            }
+
+            case 3:
+            {
+                int index;
+
+                cout << "Vvedit indeks: ";
+                cin >> index;
+
+                vec.remove(index);
+
+                break;
+            }
+
+            case 4:
+            {
+                int index;
+
+                cout << "Vvedit indeks: ";
+                cin >> index;
+
+                int value = vec.get(index);
+
+                if (value != -1)
+                {
+                    cout << "Element: " << value << endl;
+                }
+
+                break;
+            }
+
+            case 5:
+            {
+                cout << "Kilkist elementiv: "
+                     << vec.getSize() << endl;
+
+                break;
+            }
+
+            case 6:
+            {
+                cout << "Rozmir bufera: "
+                     << vec.getCapacity() << endl;
+
+                break;
+            }
+
+            case 7:
+            {
+                vec.print();
+                break;
+            }
+
+            case 0:
+            {
+                cout << "Programu zaversheno.\n";
+                break;
+            }
+
+            default:
+            {
+                cout << "Nepravylna komanda.\n";
+            }
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
